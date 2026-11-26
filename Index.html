@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Issam Cinema AI</title>
+<style>
+body{background:#000;color:#fff;font-family:sans-serif;margin:0;padding:15px;padding-bottom:80px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.coins{background:#1a1a1a;padding:8px 15px;border-radius:20px}
+h1{font-size:32px;margin:20px 0 5px}
+p{color:#888}
+.cats{display:flex;gap:12px;overflow-x:auto}
+.card{min-width:140px;text-align:center}
+.card img{width:140px;height:190px;object-fit:cover;border-radius:15px}
+.input-box{background:#1a1a1a;border-radius:25px;padding:15px;margin-top:20px}
+.input-box img{width:60px;border-radius:10px}
+input{width:100%;background:transparent;border:none;color:#fff;font-size:19px;outline:none;margin:10px 0}
+.btns{display:flex;justify-content:space-between;align-items:center}
+.send{background:#f5e900;color:#000;width:45px;height:45px;border-radius:50%;border:none;font-size:22px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;justify-content:space-around;padding:15px;border-top:1px solid #222}
+</style>
+</head>
+<body>
+<div class="top"><div>☰ Nom de s... EP1 ▼</div><div class="coins">✦ 50</div><div>🎬</div></div>
+<h1>Bonjour,</h1>
+<p>Quelle histoire vas-tu animer aujourd'hui ?</p>
+<div class="cats">
+<div class="card"><img src="https://i.imgur.com/8zQZ7Qy.jpeg"><br><br>Anime</div>
+<div class="card"><img src="https://i.imgur.com/3yGvW6x.jpeg"><br><br>Cinéma</div>
+<div class="card"><img src="https://i.imgur.com/5kP9zQl.jpeg"><br><br>Foi</div>
+<div class="card"><img src="https://i.imgur.com/2vW7QyG.jpeg"><br><br>Action</div>
+</div>
+<div class="input-box">
+<img src="https://i.imgur.com/3yGvW6x.jpeg">
+<input id="prompt" placeholder="Je veux créer un film cinématographique.">
+<div class="btns"><div>➕ ✦ ✋</div><button class="send" onclick="creer()">↑</button></div>
+</div>
+<div id="result" style="margin-top:20px"></div>
+<div class="nav"><div>⌂</div><div>✦</div><div>👤</div></div>
+<script>
+function creer(){
+let t=document.getElementById("prompt").value;
+if(!t) t="Je veux créer un film cinématographique.";
+document.getElementById("result").innerHTML="<div style='background:#1a1a1a;padding:15px;border-radius:15px'>🎬 <b>كتصايب ليك الفيلم...</b><br><br>"+t+"<br><br>⏳ جاري توليد المشاهد...<br><br>✅ واجد!</div>";
+}
+</script>
+</body>
+</html>
