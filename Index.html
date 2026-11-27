@@ -3,39 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CINEMA - بحال Anijim</title>
+<meta name="theme-color" content="#0b0b10">
+<title>CINEMA+</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#0b0b10;color:#fff;padding-bottom:80px}
 header{position:sticky;top:0;background:#0b0b10;padding:14px;display:flex;gap:10px;align-items:center;z-index:10}
-.logo{font-weight:900;font-size:22px;color:#ff3d55}
-.logo span{color:#fff}
+.logo{font-weight:900;font-size:22px;color:#ff3d55}.logo span{color:#fff}
 .search{flex:1;background:#1a1a22;border-radius:20px;padding:10px 14px;border:none;color:#fff;outline:none}
-.hero{margin:14px;border-radius:18px;overflow:hidden;position:relative;height:220px;background:linear-gradient(135deg,#ff3d55,#7b2fff)}
-.hero img{width:100%;height:100%;object-fit:cover;opacity:.7}
-.hero-info{position:absolute;bottom:14px;right:14px;left:14px}
-.hero-info h2{font-size:24px}
-.hero-info p{font-size:13px;opacity:.8;margin:6px 0}
-.btn{background:#ff3d55;border:none;color:#fff;padding:9px 18px;border-radius:20px;font-weight:700}
-.cats{display:flex;gap:8px;overflow:auto;padding:0 14px}
-.cat{background:#1a1a22;padding:8px 16px;border-radius:20px;white-space:nowrap;font-size:13px}
-.cat.active{background:#ff3d55}
-h3{padding:16px 14px 8px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 14px}
-.card{background:#15151d;border-radius:14px;overflow:hidden}
-.card img{width:100%;height:150px;object-fit:cover}
-.card b{font-size:13px;display:block;padding:8px}
-.card span{font-size:11px;color:#aaa;display:block;padding:0 8px 10px}
-.bottom{position:fixed;bottom:0;right:0;left:0;background:#12121a;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #222}
-.bottom div{text-align:center;font-size:11px;color:#aaa}
-.bottom div.active{color:#ff3d55}
+.hero{margin:14px;border-radius:18px;overflow:hidden;position:relative;height:220px;background:#222}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero-info{position:absolute;bottom:0;right:0;left:0;padding:14px;background:linear-gradient(transparent,rgba(0,0,0,.9))}
+.btn{background:#ff3d55;border:none;color:#fff;padding:9px 18px;border-radius:20px;font-weight:700;cursor:pointer}
+.cats{display:flex;gap:8px;overflow:auto;padding:0 14px}.cat{background:#1a1a22;padding:8px 16px;border-radius:20px;white-space:nowrap;font-size:13px;cursor:pointer}.cat.active{background:#ff3d55}
+h3{padding:16px 14px 8px}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 14px}
+.card{background:#15151d;border-radius:14px;overflow:hidden;cursor:pointer}.card img{width:100%;height:150px;object-fit:cover}.card b{font-size:13px;display:block;padding:8px}.card span{font-size:11px;color:#aaa;display:block;padding:0 8px 10px}
+.bottom{position:fixed;bottom:0;right:0;left:0;background:#12121a;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #222;z-index:10}.bottom div{text-align:center;font-size:11px;color:#aaa}.bottom div.active{color:#ff3d55}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:99;padding:16px;overflow:auto}
+#modal img{width:100%;height:220px;object-fit:cover;border-radius:14px}
+#modal video{width:100%;border-radius:14px;margin-top:12px;background:#000}
+.close{background:#333;border:none;color:#fff;padding:8px 14px;border-radius:20px;margin-bottom:12px}
+.install{background:#fff;color:#000;border:none;padding:8px 14px;border-radius:20px;font-weight:700}
 </style>
 </head>
 <body>
-<header><div class="logo">CINEMA<span>+</span></div><input class="search" placeholder="قلب على فيلم، أنيم..."></header>
+<header><div class="logo">CINEMA<span>+</span></div><input class="search" placeholder="قلب على فيلم، أنيم..."><button class="install" onclick="alert('ورك على ⋮ فـ Google و ختار Add to Home screen باش تولي أبليكاسيو')">⬇ App</button></header>
 
-<div class="hero">
-<img src="https://image.tmdb.org/t/p/w780/8YFL5QQVPyhuRs6iX3rJjQfH8mIh.jpg">
+<div class="hero" onclick="openMovie('أفضل الأفلام اليوم','https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800','أكشن • دراما • 2025 • ⭐ 8.9')">
+<img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800">
 <div class="hero-info"><h2>أفضل الأفلام اليوم</h2><p>أكشن • دراما • 2025 • ⭐ 8.9</p><button class="btn">▶ تشغيل الآن</button></div>
 </div>
 
@@ -43,21 +38,26 @@ h3{padding:16px 14px 8px}
 
 <h3>🔥 الأكثر مشاهدة</h3>
 <div class="grid">
-<div class="card"><img src="https://image.tmdb.org/t/p/w500/8YFL5QQVPyhuRs6iX3rJjQfH8mIh.jpg"><b>Attack on Titan</b><span>أنيم • ⭐ 9.1</span></div>
-<div class="card"><img src="https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg"><b>Shawshank</b><span>دراما • ⭐ 9.3</span></div>
-<div class="card"><img src="https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg"><b>Inception</b><span>أكشن • ⭐ 8.8</span></div>
-<div class="card"><img src="https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg"><b>Interstellar</b><span>خيال علمي • ⭐ 8.7</span></div>
-<div class="card"><img src="https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg"><b>Avengers</b><span>أكشن • ⭐ 8.4</span></div>
-<div class="card"><img src="https://image.tmdb.org/t/p/w500/ow3wqJfV6X4eVq4X1wR6g1oGqY.jpg"><b>Joker</b><span>دراما • ⭐ 8.5</span></div>
+<div class="card" onclick="openMovie('Attack on Titan','https://images.unsplash.com/photo-1578632767115-351597cf2477?w=500','أنيم • ⭐ 9.1')"><img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=500"><b>Attack on Titan</b><span>أنيم • ⭐ 9.1</span></div>
+<div class="card" onclick="openMovie('Inception','https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500','أكشن • ⭐ 8.8')"><img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500"><b>Inception</b><span>أكشن • ⭐ 8.8</span></div>
+<div class="card" onclick="openMovie('Interstellar','https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=500','خيال علمي • ⭐ 8.7')"><img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=500"><b>Interstellar</b><span>خيال علمي • ⭐ 8.7</span></div>
+<div class="card" onclick="openMovie('Joker','https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=500','دراما • ⭐ 8.5')"><img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=500"><b>Joker</b><span>دراما • ⭐ 8.5</span></div>
+<div class="card" onclick="openMovie('Demon Slayer','https://images.unsplash.com/photo-1541562232579-512a21360020?w=500','أنيم • ⭐ 8.9')"><img src="https://images.unsplash.com/photo-1541562232579-512a21360020?w=500"><b>Demon Slayer</b><span>أنيم • ⭐ 8.9</span></div>
+<div class="card" onclick="openMovie('Avengers','https://images.unsplash.com/photo-1531259683007-016a7b628fc3?w=500','أكشن • ⭐ 8.4')"><img src="https://images.unsplash.com/photo-1531259683007-016a7b628fc3?w=500"><b>Avengers</b><span>أكشن • ⭐ 8.4</span></div>
 </div>
 
-<h3>🆕 جديد هذا الأسبوع</h3>
-<div class="grid">
-<div class="card"><img src="https://image.tmdb.org/t/p/w500/8YFL5QQVPyhuRs6iX3rJjQfH8mIh.jpg"><b>Demon Slayer</b><span>أنيم • ⭐ 8.9</span></div>
-<div class="card"><img src="https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg"><b>One Piece</b><span>أنيم • ⭐ 9.0</span></div>
-<div class="card"><img src="https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg"><b>Naruto</b><span>أنيم • ⭐ 8.6</span></div>
+<div id="modal">
+<button class="close" onclick="document.getElementById('modal').style.display='none'">✕ رجوع</button>
+<img id="mImg"><h2 id="mTitle" style="margin:12px 0 6px"></h2><p id="mDesc" style="color:#aaa;font-size:13px"></p>
+<video id="mVideo" controls poster="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800"><source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4"></video>
+<br><br><button class="btn" style="width:100%;padding:12px" onclick="document.getElementById('mVideo').play()">▶ تشغيل الفيلم</button>
 </div>
 
 <div class="bottom"><div class="active">🏠<br>الرئيسية</div><div>🔍<br>بحث</div><div>❤️<br>المفضلة</div><div>👤<br>حسابي</div></div>
+
+<script>
+function openMovie(t,img,d){document.getElementById('mTitle').innerText=t;document.getElementById('mImg').src=img;document.getElementById('mDesc').innerText=d+' - قصة مشوقة، جودة عالية، و بدون إعلانات. استمتع بالمشاهدة على CINEMA+';document.getElementById('modal').style.display='block';window.scrollTo(0,0)}
+</script>
 </body>
 </html>
+تم
