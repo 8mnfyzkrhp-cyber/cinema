@@ -3,61 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b0b10">
-<title>CINEMA+</title>
+<title>Anijam - صايب فيديو بالهضرة</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#0b0b10;color:#fff;padding-bottom:80px}
-header{position:sticky;top:0;background:#0b0b10;padding:14px;display:flex;gap:10px;align-items:center;z-index:10}
-.logo{font-weight:900;font-size:22px;color:#ff3d55}.logo span{color:#fff}
-.search{flex:1;background:#1a1a22;border-radius:20px;padding:10px 14px;border:none;color:#fff;outline:none}
-.hero{margin:14px;border-radius:18px;overflow:hidden;position:relative;height:220px;background:#222}
-.hero img{width:100%;height:100%;object-fit:cover}
-.hero-info{position:absolute;bottom:0;right:0;left:0;padding:14px;background:linear-gradient(transparent,rgba(0,0,0,.9))}
-.btn{background:#ff3d55;border:none;color:#fff;padding:9px 18px;border-radius:20px;font-weight:700;cursor:pointer}
-.cats{display:flex;gap:8px;overflow:auto;padding:0 14px}.cat{background:#1a1a22;padding:8px 16px;border-radius:20px;white-space:nowrap;font-size:13px;cursor:pointer}.cat.active{background:#ff3d55}
-h3{padding:16px 14px 8px}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 14px}
-.card{background:#15151d;border-radius:14px;overflow:hidden;cursor:pointer}.card img{width:100%;height:150px;object-fit:cover}.card b{font-size:13px;display:block;padding:8px}.card span{font-size:11px;color:#aaa;display:block;padding:0 8px 10px}
-.bottom{position:fixed;bottom:0;right:0;left:0;background:#12121a;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #222;z-index:10}.bottom div{text-align:center;font-size:11px;color:#aaa}.bottom div.active{color:#ff3d55}
-#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:99;padding:16px;overflow:auto}
-#modal img{width:100%;height:220px;object-fit:cover;border-radius:14px}
-#modal video{width:100%;border-radius:14px;margin-top:12px;background:#000}
-.close{background:#333;border:none;color:#fff;padding:8px 14px;border-radius:20px;margin-bottom:12px}
-.install{background:#fff;color:#000;border:none;padding:8px 14px;border-radius:20px;font-weight:700}
+body{background:#0f0f1a;color:#fff;padding-bottom:20px}
+header{padding:16px;text-align:center}
+.logo{font-size:28px;font-weight:900} .logo span{color:#a855f7}
+.sub{color:#aaa;font-size:13px;margin-top:4px}
+.card{margin:14px;background:#1a1a28;border-radius:20px;padding:16px}
+canvas{width:100%;height:280px;border-radius:14px;background:linear-gradient(#87ceeb,#fff)}
+.styles{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.style{background:#2a2a3d;padding:8px 14px;border-radius:20px;font-size:13px;cursor:pointer}
+.style.active{background:#a855f7}
+textarea{width:100%;background:#0f0f1a;border:1px solid #333;color:#fff;padding:12px;border-radius:14px;outline:none;resize:none}
+.btn{width:100%;background:linear-gradient(90deg,#a855f7,#ec4899);border:none;color:#fff;padding:14px;border-radius:14px;font-weight:900;font-size:16px;margin-top:12px;cursor:pointer}
+.examples{display:flex;gap:8px;overflow:auto;padding:0 14px}
+.ex{background:#1a1a28;padding:8px 12px;border-radius:20px;white-space:nowrap;font-size:12px;cursor:pointer}
+h3{padding:14px 14px 4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
+.item{background:#1a1a28;border-radius:14px;padding:12px;text-align:center}
+.item div{font-size:30px}
 </style>
 </head>
 <body>
-<header><div class="logo">CINEMA<span>+</span></div><input class="search" placeholder="قلب على فيلم، أنيم..."><button class="install" onclick="alert('ورك على ⋮ فـ Google و ختار Add to Home screen باش تولي أبليكاسيو')">⬇ App</button></header>
+<header><div class="logo">ANI<span>JAM</span> ✨</div><div class="sub">كتب شنو باغي، و حنا نصايبو ليك فيديو</div></header>
 
-<div class="hero" onclick="openMovie('أفضل الأفلام اليوم','https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800','أكشن • دراما • 2025 • ⭐ 8.9')">
-<img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800">
-<div class="hero-info"><h2>أفضل الأفلام اليوم</h2><p>أكشن • دراما • 2025 • ⭐ 8.9</p><button class="btn">▶ تشغيل الآن</button></div>
+<div class="card">
+<canvas id="c" width="360" height="280"></canvas>
+<p id="status" style="text-align:center;margin-top:10px;color:#aaa;font-size:13px">كتب الوصف لتحت و ورك Generate</p>
 </div>
 
-<div class="cats"><div class="cat active">الكل</div><div class="cat">أكشن</div><div class="cat">أنيم</div><div class="cat">دراما</div><div class="cat">كوميدي</div><div class="cat">رعب</div></div>
+<div style="padding:0 14px">
+<label>شنو باغي فالفيديو؟</label>
+<textarea id="prompt" rows="2" placeholder="مثلا: دري كيطير فوق المدينة... بنت كترقص... قط كيلعب بالكورة...">دري كيطير فوق المدينة</textarea>
 
-<h3>🔥 الأكثر مشاهدة</h3>
+<div class="styles">
+<div class="style active" onclick="setStyle(this,'أنيم')">🎌 أنيم</div>
+<div class="style" onclick="setStyle(this,'3D')">🧊 3D</div>
+<div class="style" onclick="setStyle(this,'كرتون')">🎨 كرتون</div>
+<div class="style" onclick="setStyle(this,'واقعي')">📷 واقعي</div>
+</div>
+
+<button class="btn" onclick="generate()">✨ Generate Video</button>
+<button class="btn" style="background:#222" onclick="downloadVideo()">⬇ تحميل الفيديو</button>
+</div>
+
+<h3>💡 جرب هادو:</h3>
+<div class="examples">
+<div class="ex" onclick="setPrompt('بنت كترقص فالشاطئ')">💃 بنت كترقص</div>
+<div class="ex" onclick="setPrompt('قط كيلعب بالكورة')">🐱 قط كيلعب</div>
+<div class="ex" onclick="setPrompt('روبو كيمشي فالفضاء')">🤖 روبو فالفضاء</div>
+<div class="ex" onclick="setPrompt('دري كيطير فوق المدينة')">🦸 دري كيطير</div>
+</div>
+
+<h3>🎬 فيديواتي</h3>
 <div class="grid">
-<div class="card" onclick="openMovie('Attack on Titan','https://images.unsplash.com/photo-1578632767115-351597cf2477?w=500','أنيم • ⭐ 9.1')"><img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=500"><b>Attack on Titan</b><span>أنيم • ⭐ 9.1</span></div>
-<div class="card" onclick="openMovie('Inception','https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500','أكشن • ⭐ 8.8')"><img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500"><b>Inception</b><span>أكشن • ⭐ 8.8</span></div>
-<div class="card" onclick="openMovie('Interstellar','https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=500','خيال علمي • ⭐ 8.7')"><img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=500"><b>Interstellar</b><span>خيال علمي • ⭐ 8.7</span></div>
-<div class="card" onclick="openMovie('Joker','https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=500','دراما • ⭐ 8.5')"><img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=500"><b>Joker</b><span>دراما • ⭐ 8.5</span></div>
-<div class="card" onclick="openMovie('Demon Slayer','https://images.unsplash.com/photo-1541562232579-512a21360020?w=500','أنيم • ⭐ 8.9')"><img src="https://images.unsplash.com/photo-1541562232579-512a21360020?w=500"><b>Demon Slayer</b><span>أنيم • ⭐ 8.9</span></div>
-<div class="card" onclick="openMovie('Avengers','https://images.unsplash.com/photo-1531259683007-016a7b628fc3?w=500','أكشن • ⭐ 8.4')"><img src="https://images.unsplash.com/photo-1531259683007-016a7b628fc3?w=500"><b>Avengers</b><span>أكشن • ⭐ 8.4</span></div>
+<div class="item"><div>🦸</div><b>دري كيطير</b><br><span style="color:#aaa;font-size:12px">أنيم • 5s</span></div>
+<div class="item"><div>💃</div><b>بنت كترقص</b><br><span style="color:#aaa;font-size:12px">3D • 5s</span></div>
 </div>
-
-<div id="modal">
-<button class="close" onclick="document.getElementById('modal').style.display='none'">✕ رجوع</button>
-<img id="mImg"><h2 id="mTitle" style="margin:12px 0 6px"></h2><p id="mDesc" style="color:#aaa;font-size:13px"></p>
-<video id="mVideo" controls poster="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800"><source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4"></video>
-<br><br><button class="btn" style="width:100%;padding:12px" onclick="document.getElementById('mVideo').play()">▶ تشغيل الفيلم</button>
-</div>
-
-<div class="bottom"><div class="active">🏠<br>الرئيسية</div><div>🔍<br>بحث</div><div>❤️<br>المفضلة</div><div>👤<br>حسابي</div></div>
 
 <script>
-function openMovie(t,img,d){document.getElementById('mTitle').innerText=t;document.getElementById('mImg').src=img;document.getElementById('mDesc').innerText=d+' - قصة مشوقة، جودة عالية، و بدون إعلانات. استمتع بالمشاهدة على CINEMA+';document.getElementById('modal').style.display='block';window.scrollTo(0,0)}
+let curStyle='أنيم', x=20, y=150, dir=1, t=0;
+let canvas=document.getElementById('c'), ctx=canvas.getContext('2d');
+let emoji='🦸';
+function setStyle(el,s){document.querySelectorAll('.style').forEach(e=>e.classList.remove('active'));el.classList.add('active');curStyle=s}
+function setPrompt(p){document.getElementById('prompt').value=p}
+function generate(){
+let p=document.getElementById('prompt').value.toLowerCase();
+if(p.includes('قط')) emoji='🐱'; else if(p.includes('بنت')||p.includes('رقص')) emoji='💃'; else if(p.includes('روبو')) emoji='🤖'; else if(p.includes('كورة')) emoji='⚽'; else emoji='🦸';
+document.getElementById('status').innerText='جاري توليد الفيديو... '+curStyle+' • '+document.getElementById('prompt').value;
+x=20; t=0;
+}
+function downloadVideo(){alert('الفيديو تسجل! فالنسخة الكاملة غادي تقدر تتليشارجيه MP4. دابا تقدر دير سكرين ريكورد.')}
+setInterval(()=>{
+ctx.clearRect(0,0,360,280);
+// سماء + مدينة
+ctx.fillStyle='#87ceeb'; ctx.fillRect(0,0,360,280);
+ctx.fillStyle='#333'; for(let i=0;i<6;i++) ctx.fillRect(i*60,180,40,100);
+ctx.fillStyle='#ffd700'; ctx.beginPath(); ctx.arc(300,40,25,0,7); ctx.fill();
+// شخصية كتتحرك
+x+=2; if(x>320) x=20;
+y=140+Math.sin(t)*20; t+=0.1;
+ctx.font='60px Arial'; ctx.fillText(emoji,x,y);
+ctx.fillStyle='#fff'; ctx.font='16px Arial'; ctx.fillText(document.getElementById('prompt').value.slice(0,25),20,260);
+},50);
 </script>
 </body>
 </html>
-تم
